@@ -752,3 +752,38 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Comparison Table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.compare-table thead th.col-good {
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+}
+
+.compare-table thead th.col-bad {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
