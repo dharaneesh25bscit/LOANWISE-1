@@ -138,3 +138,121 @@ if (moduleCheckboxes.length) {
   updateLearningProgress();
   moduleCheckboxes.forEach((box) => box.addEventListener("change", updateLearningProgress));
 }
+
+// Interactive Multiple-Choice Awareness Quiz
+const quizData = [
+  {
+    question: "A lender says your loan is approved but asks you to pay a $120 'release fee' to a personal wallet first. What should you do?",
+    options: [
+      "Pay the fee immediately so you don't lose the loan",
+      "Refuse to pay—upfront fees to personal accounts are a classic scam",
+      "Send half now and half after receiving the loan"
+    ],
+    answer: 1,
+    explanation: "Legitimate lenders never ask for upfront fees transferred to personal wallets or accounts before disbursing a loan."
+  },
+  {
+    question: "Which app permission is a major red flag for a loan app?",
+    options: [
+      "Camera access for scanning your ID during KYC",
+      "Access to your personal contacts, photo gallery, and SMS",
+      "Internet access to load your repayment schedule"
+    ],
+    answer: 1,
+    explanation: "Fake loan apps request contacts, photos, and SMS to harvest personal data for harassment or extortion."
+  },
+  {
+    question: "You receive an SMS with a link promising '100% guaranteed approval in 5 minutes, no credit check.' What is the safest action?",
+    options: [
+      "Ignore the link and verify any lender only through their official website",
+      "Click the link and enter your bank details to check eligibility",
+      "Forward the link to friends so they can apply too"
+    ],
+    answer: 0,
+    explanation: "Unsolicited links promising guaranteed approval with zero checks are common phishing and advance-fee traps."
+  },
+  {
+    question: "Before signing any loan agreement, what should you always check?",
+    options: [
+      "Only the monthly payment amount",
+      "The APR, total interest, fees, and written repayment schedule",
+      "Whether the agent has a friendly profile picture on WhatsApp"
+    ],
+    answer: 1,
+    explanation: "Reviewing the APR, fees, and full written repayment schedule protects you from hidden charges."
+  }
+];
+
+let currentQuizIndex = 0;
+let quizScore = 0;
+
+const quizProgressBadge = document.getElementById("quizProgressBadge");
+const quizQuestionEl = document.getElementById("quizQuestion");
+const quizOptionsEl = document.getElementById("quizOptions");
+const quizFeedbackEl = document.getElementById("quizFeedback");
+const quizNextBtn = document.getElementById("quizNextBtn");
+const quizRestartBtn = document.getElementById("quizRestartBtn");
+
+function renderQuizQuestion() {
+  const item = quizData[currentQuizIndex];
+  quizProgressBadge.textContent = `Question ${currentQuizIndex + 1} of ${quizData.length}`;
+  quizQuestionEl.textContent = item.question;
+  quizOptionsEl.innerHTML = "";
+  quizFeedbackEl.classList.add("hidden");
+  quizNextBtn.classList.add("hidden");
+  quizRestartBtn.classList.add("hidden");
+
+  item.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-option";
+    btn.textContent = opt;
+    btn.addEventListener("click", () => handleQuizAnswer(idx, btn));
+    quizOptionsEl.appendChild(btn);
+  });
+}
+
+function handleQuizAnswer(selectedIndex, selectedBtn) {
+  const item = quizData[currentQuizIndex];
+  const optionBtns = Array.from(quizOptionsEl.querySelectorAll(".quiz-option"));
+
+  optionBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === item.answer) {
+      btn.classList.add("correct");
+    }
+  });
+
+  if (selectedIndex === item.answer) {
+    quizScore += 1;
+    quizFeedbackEl.textContent = `Correct! ${item.explanation}`;
+  } else {
+    selectedBtn.classList.add("wrong");
+    quizFeedbackEl.textContent = `Not quite. ${item.explanation}`;
+  }
+
+  quizFeedbackEl.classList.remove("hidden");
+
+  if (currentQuizIndex < quizData.length - 1) {
+    quizNextBtn.classList.remove("hidden");
+  } else {
+    quizNextBtn.classList.add("hidden");
+    quizRestartBtn.classList.remove("hidden");
+    quizProgressBadge.textContent = `Score: ${quizScore} / ${quizData.length}`;
+  }
+}
+
+if (quizQuestionEl) {
+  renderQuizQuestion();
+
+  quizNextBtn.addEventListener("click", () => {
+    currentQuizIndex += 1;
+    renderQuizQuestion();
+  });
+
+  quizRestartBtn.addEventListener("click", () => {
+    currentQuizIndex = 0;
+    quizScore = 0;
+    renderQuizQuestion();
+  });
+}
