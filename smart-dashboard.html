@@ -268,26 +268,35 @@
           </div>
         </section>
 
-        <!-- Quiz Scores -->
+        <!-- Quiz Scores & Progress Tracking System -->
         <section id="smart-quiz" class="panel">
           <div class="panel-header">
             <div>
-              <h2>Quiz Scores</h2>
-              <p>Your latest awareness quiz performance.</p>
+              <h2>Progress Tracking System</h2>
+              <p>Combined tracking of your completed lessons and quiz performance.</p>
             </div>
-            <a href="dashboard.html#awareness-quiz" class="btn btn-primary">Open Quiz</a>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline" id="resetAllProgressBtn">Reset Progress</button>
+              <a href="dashboard.html#awareness-quiz" class="btn btn-primary">Open Quiz</a>
+            </div>
           </div>
 
-          <div class="compare-grid">
+          <div class="compare-grid" style="margin-bottom: 14px;">
             <div class="compare-box compare-good">
-              <h3>Latest Score</h3>
-              <p style="font-size: 1.6rem; font-weight: 800; color: var(--primary-dark);" id="smartLatestScore">0 / 4 (0%)</p>
+              <h3>Completed Lessons</h3>
+              <p style="font-size: 1.5rem; font-weight: 800; color: var(--primary-dark);" id="trackerLessons">0 / 4 (0%)</p>
             </div>
             <div class="compare-box" style="background: var(--blue-soft); border: 1px solid #bae6fd;">
-              <h3 style="color: var(--blue);">Status</h3>
-              <p style="font-size: 0.95rem; color: var(--text-muted);" id="smartQuizStatus">Take the 4-question awareness quiz to test your scam-spotting skills.</p>
+              <h3 style="color: var(--blue);">Quiz Performance</h3>
+              <p style="font-size: 1.5rem; font-weight: 800; color: var(--blue);" id="smartLatestScore">0 / 4 (0%)</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;" id="smartQuizStatus">Take the 4-question awareness quiz to test your scam-spotting skills.</p>
             </div>
           </div>
+
+          <div class="progress-track" aria-label="Overall readiness progress">
+            <div class="progress-fill" id="overallReadinessFill" style="width: 0%"></div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;" id="overallReadinessText">Overall Awareness Readiness: 0%</p>
         </section>
 
         <!-- Interactive Fake Loan Detection Guide -->

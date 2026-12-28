@@ -300,6 +300,8 @@ function showQuizResults() {
   quizProgressBadge.textContent = `Final Score: ${quizScore} / ${total}`;
   quizFinalScoreEl.textContent = `${quizScore} / ${total} (${pct}%)`;
 
+  localStorage.setItem("loanwise_quiz_score", JSON.stringify({ score: quizScore, total, pct, date: new Date().toISOString() }));
+
   if (pct === 100) {
     quizResultMessageEl.textContent = "Excellent! You know how to spot fake loan scams and protect your finances.";
   } else if (pct >= 50) {

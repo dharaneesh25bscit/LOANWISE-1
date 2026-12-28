@@ -36,6 +36,32 @@ function updateProgress() {
     state[b.dataset.module] = b.checked;
   });
   localStorage.setItem(LEARNING_KEY, JSON.stringify(state));
+
+  const trackerLessons = document.getElementById("trackerLessons");
+  if (trackerLessons) trackerLessons.textContent = `${done} / ${total} (${pct}%)`;
+  updateOverallReadiness(pct);
+}
+
+function getSavedQuizPct() {
+  try {
+    const savedScore = JSON.parse(localStorage.getItem("loanwise_quiz_score") || "null");
+    if (savedScore && typeof savedScore.score === "number") {
+      const total = savedScore.total || 4;
+      return Math.round((savedScore.score / total) * 100);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return 0;
+}
+
+function updateOverallReadiness(lessonPct) {
+  const quizPct = getSavedQuizPct();
+  const overall = Math.round((lessonPct + quizPct) / 2);
+  const fill = document.getElementById("overallReadinessFill");
+  const text = document.getElementById("overallReadinessText");
+  if (fill) fill.style.width = `${overall}%`;
+  if (text) text.textContent = `Overall Awareness Readiness: ${overall}% (Lessons: ${lessonPct}% • Quiz: ${quizPct}%)`;
 }
 
 loadProgress();
@@ -96,3 +122,19 @@ function updatePreLoanChecklist() {
 
 preLoanBoxes.forEach((box) => box.addEventListener("change", updatePreLoanChecklist));
 updatePreLoanChecklist();
+
+// Reset Progress Tracking System
+const resetAllProgressBtn = document.getElementById("resetAllProgressBtn");
+if (resetAllProgressBtn) {
+  resetAllProgressBtn.addEventListener("click", () => {
+    moduleBoxes.forEach((b) => {
+      b.checked = false;
+    });
+    localStorage.removeItem("loanwise_quiz_score");
+    document.getElementById("kpiQuizScore").textContent = "0 / 4";
+    document.getElementById("kpiQuizNote").textContent = "Not attempted yet";
+    document.getElementById("smartLatestScore").textContent = "0 / 4 (0%)";
+    document.getElementById("smartQuizStatus").textContent = "Take the 4-question awareness quiz to test your scam-spotting skills.";
+    updateProgress();
+  });
+}
