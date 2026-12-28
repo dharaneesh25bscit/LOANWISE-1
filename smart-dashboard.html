@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanWise — Smart Awareness Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="design-system.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          <span class="logo-text">Loan<span>Wise</span></span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close Menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Smart Dashboard Navigation">
+        <a href="#smart-kpis" class="nav-item active">Smart Overview</a>
+        <a href="#smart-topics" class="nav-item">Awareness Topics</a>
+        <a href="#smart-quiz" class="nav-item">Quiz Scores</a>
+        <a href="#smart-tips" class="nav-item">Safety Tips</a>
+        <a href="dashboard.html" class="nav-item">Full Awareness Hub</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <a href="logout.html" class="back-link">Sign Out</a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Smart Awareness Dashboard</h1>
+            <p class="subtitle">Your awareness topics, learning progress, quiz scores, and safety tips in one place.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="dashboard.html#awareness-quiz" class="btn btn-primary">Take Quiz</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Smart KPI Row -->
+        <section id="smart-kpis" class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div>
+              <span class="kpi-label">Awareness Topics</span>
+              <strong class="kpi-value">4 Modules</strong>
+              <span class="kpi-note">Core scam-prevention topics</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <span class="kpi-label">Learning Progress</span>
+              <strong class="kpi-value" id="kpiProgress">0%</strong>
+              <span class="kpi-note" id="kpiProgressNote">0 of 4 completed</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <span class="kpi-label">Quiz Score</span>
+              <strong class="kpi-value" id="kpiQuizScore">0 / 4</strong>
+              <span class="kpi-note" id="kpiQuizNote">Not attempted yet</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-danger">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <span class="kpi-label">Safety Tips</span>
+              <strong class="kpi-value">4 Tips</strong>
+              <span class="kpi-note">Filterable by category</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Awareness Topics & Learning Progress -->
+        <section id="smart-topics" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Awareness Topics &amp; Learning Progress</h2>
+              <p>Check off topics as you review them to track your progress.</p>
+            </div>
+            <span class="progress-badge" id="smartProgressBadge">0 / 4 Completed (0%)</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="smartProgressFill" style="width: 0%"></div>
+          </div>
+
+          <div class="modules-grid" id="smartModules">
+            <label class="module-card">
+              <input type="checkbox" data-module="m1" />
+              <div>
+                <strong>1. Upfront Fee Traps</strong>
+                <span>Why legitimate lenders never demand advance deposits.</span>
+              </div>
+            </label>
+            <label class="module-card">
+              <input type="checkbox" data-module="m2" />
+              <div>
+                <strong>2. Verifying Lender Licenses</strong>
+                <span>Confirming official registration, domain, and office address.</span>
+              </div>
+            </label>
+            <label class="module-card">
+              <input type="checkbox" data-module="m3" />
+              <div>
+                <strong>3. Safe Loan App Permissions</strong>
+                <span>Spotting apps that request contacts, SMS, or gallery access.</span>
+              </div>
+            </label>
+            <label class="module-card">
+              <input type="checkbox" data-module="m4" />
+              <div>
+                <strong>4. Phishing Links &amp; Urgency</strong>
+                <span>Recognizing fake SMS/WhatsApp offers and pressure tactics.</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Quiz Scores -->
+        <section id="smart-quiz" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Quiz Scores</h2>
+              <p>Your latest awareness quiz performance.</p>
+            </div>
+            <a href="dashboard.html#awareness-quiz" class="btn btn-primary">Open Quiz</a>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box compare-good">
+              <h3>Latest Score</h3>
+              <p style="font-size: 1.6rem; font-weight: 800; color: var(--primary-dark);" id="smartLatestScore">0 / 4 (0%)</p>
+            </div>
+            <div class="compare-box" style="background: var(--blue-soft); border: 1px solid #bae6fd;">
+              <h3 style="color: var(--blue);">Status</h3>
+              <p style="font-size: 0.95rem; color: var(--text-muted);" id="smartQuizStatus">Take the 4-question awareness quiz to test your scam-spotting skills.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Safety Tips -->
+        <section id="smart-tips" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Safety Tips</h2>
+              <p>Quick, actionable rules to keep your money and data safe.</p>
+            </div>
+            <div class="filter-pills" id="smartTipFilters">
+              <button type="button" class="pill active" data-filter="all">All</button>
+              <button type="button" class="pill" data-filter="fees">Fees</button>
+              <button type="button" class="pill" data-filter="apps">Apps</button>
+              <button type="button" class="pill" data-filter="links">Links</button>
+              <button type="button" class="pill" data-filter="privacy">Privacy</button>
+            </div>
+          </div>
+
+          <div class="tips-grid" id="smartTipsGrid">
+            <article class="tip-card" data-category="fees">
+              <span class="tip-tag">Fees</span>
+              <h3>Zero Upfront Transfers</h3>
+              <p>Never pay processing or release fees to a personal account before receiving a loan.</p>
+            </article>
+            <article class="tip-card" data-category="apps">
+              <span class="tip-tag">Apps</span>
+              <h3>Official App Stores Only</h3>
+              <p>Avoid APK files sent via chat; always check developer details and reviews.</p>
+            </article>
+            <article class="tip-card" data-category="links">
+              <span class="tip-tag">Links</span>
+              <h3>Verify Before Clicking</h3>
+              <p>Type the lender's official website directly instead of clicking SMS or WhatsApp links.</p>
+            </article>
+            <article class="tip-card" data-category="privacy">
+              <span class="tip-tag">Privacy</span>
+              <h3>Guard OTPs &amp; Contacts</h3>
+              <p>Never share OTPs or PINs, and deny contact/gallery permissions to lending apps.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="smart-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+const sidebar = document.getElementById("sidebar");
+document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.add("open"));
+document.getElementById("sidebarClose").addEventListener("click", () => sidebar.classList.remove("open"));
+
+// Learning Progress Sync
+const LEARNING_KEY = "loanwise_learning_progress";
+const moduleBoxes = Array.from(document.querySelectorAll("#smartModules input[type='checkbox']"));
+const kpiProgress = document.getElementById("kpiProgress");
+const kpiProgressNote = document.getElementById("kpiProgressNote");
+const smartProgressBadge = document.getElementById("smartProgressBadge");
+const smartProgressFill = document.getElementById("smartProgressFill");
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) || "{}");
+    moduleBoxes.forEach((b) => {
+      b.checked = Boolean(saved[b.dataset.module]);
+    });
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function updateProgress() {
+  const total = moduleBoxes.length;
+  const done = moduleBoxes.filter((b) => b.checked).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  kpiProgress.textContent = `${pct}%`;
+  kpiProgressNote.textContent = `${done} of ${total} completed`;
+  smartProgressBadge.textContent = `${done} / ${total} Completed (${pct}%)`;
+  smartProgressFill.style.width = `${pct}%`;
+
+  const state = {};
+  moduleBoxes.forEach((b) => {
+    state[b.dataset.module] = b.checked;
+  });
+  localStorage.setItem(LEARNING_KEY, JSON.stringify(state));
+}
+
+loadProgress();
+updateProgress();
+moduleBoxes.forEach((b) => b.addEventListener("change", updateProgress));
+
+// Quiz Score Sync
+try {
+  const savedScore = JSON.parse(localStorage.getItem("loanwise_quiz_score") || "null");
+  if (savedScore && typeof savedScore.score === "number") {
+    const total = savedScore.total || 4;
+    const pct = Math.round((savedScore.score / total) * 100);
+    document.getElementById("kpiQuizScore").textContent = `${savedScore.score} / ${total}`;
+    document.getElementById("kpiQuizNote").textContent = `${pct}% accuracy`;
+    document.getElementById("smartLatestScore").textContent = `${savedScore.score} / ${total} (${pct}%)`;
+    document.getElementById("smartQuizStatus").textContent =
+      pct >= 75 ? "Great job! You have strong scam-detection awareness." : "Keep practicing to improve your scam-spotting score.";
+  }
+} catch {
+  // Ignore storage errors
+}
+
+// Safety Tips Filter
+const filterBtns = document.querySelectorAll("#smartTipFilters .pill");
+const tipCards = document.querySelectorAll("#smartTipsGrid .tip-card");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    tipCards.forEach((card) => {
+      card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+    });
+  });
+});
