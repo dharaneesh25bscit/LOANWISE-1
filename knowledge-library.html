@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanWise — Knowledge Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <style>
+    .page-wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+    .page-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .page-nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow: hidden; }
+    .faq-btn {
+      width: 100%; padding: 16px 18px; background: transparent; border: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 600; color: var(--text); text-align: left; cursor: pointer;
+    }
+    .faq-body { padding: 0 18px 16px; font-size: 0.9rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-nav">
+      <a href="index.html" class="logo" style="color: var(--text);">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span class="logo-text">Loan<span>Wise</span></span>
+      </a>
+      <div class="page-nav-links">
+        <a href="index.html" class="ds-btn ds-btn-outline ds-btn-sm">Home</a>
+        <a href="smart-dashboard.html" class="ds-btn ds-btn-outline ds-btn-sm">Smart Dashboard</a>
+        <a href="complaint-guidance.html" class="ds-btn ds-btn-primary ds-btn-sm">Report Scam</a>
+      </div>
+    </header>
+
+    <!-- Search & Category Filter -->
+    <section class="panel">
+      <div class="panel-header" style="margin-bottom: 14px;">
+        <div>
+          <span class="ds-badge ds-badge-info" style="margin-bottom: 8px;">Researchable Knowledge Library</span>
+          <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Loan Awareness Knowledge Library</h1>
+          <p>Search definitions, FAQs, and safety guidelines by keyword or category.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+        <input type="search" id="kbSearch" placeholder="Search definitions, FAQs, or guidelines..." aria-label="Search knowledge library" style="flex: 1; min-width: 240px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; font-family: inherit; font-size: 0.92rem; outline: none;" />
+        <div class="filter-pills" id="kbFilters">
+          <button type="button" class="pill active" data-cat="all">All</button>
+          <button type="button" class="pill" data-cat="definitions">Definitions</button>
+          <button type="button" class="pill" data-cat="scams">Scam Types</button>
+          <button type="button" class="pill" data-cat="guidelines">Safety Guidelines</button>
+          <button type="button" class="pill" data-cat="faqs">FAQs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Definitions & Scam Types -->
+    <section class="panel" data-section="definitions scams">
+      <div class="panel-header">
+        <div>
+          <h2>Key Definitions &amp; Scam Terms</h2>
+          <p>Essential lending and fraud-awareness terms explained simply.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="kbCards">
+        <article class="tip-card kb-item" data-cat="definitions">
+          <span class="tip-tag">Definition</span>
+          <h3>APR (Annual Percentage Rate)</h3>
+          <p>The true yearly cost of a loan, combining the base interest rate and mandatory processing or origination fees.</p>
+        </article>
+        <article class="tip-card kb-item" data-cat="definitions">
+          <span class="tip-tag">Definition</span>
+          <h3>Key Fact Statement (KFS)</h3>
+          <p>A mandatory, standardized summary sheet showing APR, EMI, total payable amount, and grievance contact before you sign.</p>
+        </article>
+        <article class="tip-card kb-item" data-cat="scams">
+          <span class="tip-tag" style="background: var(--danger-soft); color: var(--danger);">Scam Type</span>
+          <h3>Advance-Fee Fraud</h3>
+          <p>A scam where fake lenders demand upfront "release," "insurance," or "GST" fees before disbursing a promised loan.</p>
+        </article>
+        <article class="tip-card kb-item" data-cat="scams">
+          <span class="tip-tag" style="background: var(--amber-soft); color: var(--amber);">Scam Type</span>
+          <h3>Rogue APK Loan App</h3>
+          <p>An unverified app sideloaded via chat links that harvests contacts, photos, and SMS for extortion.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Safety Guidelines -->
+    <section class="panel kb-item" data-cat="guidelines">
+      <div class="panel-header">
+        <div>
+          <h2>Safety Guidelines</h2>
+          <p>Practical rules to follow before accepting any digital loan.</p>
+        </div>
+      </div>
+
+      <div class="steps-row">
+        <div class="action-step">
+          <span class="step-num">1</span>
+          <h3>Verify Registration</h3>
+          <p>Confirm the lender is regulated and has an official website domain and physical address.</p>
+        </div>
+        <div class="action-step">
+          <span class="step-num">2</span>
+          <h3>Zero Upfront Fees</h3>
+          <p>Never transfer money to personal UPI IDs or wallets to "unlock" a loan.</p>
+        </div>
+        <div class="action-step">
+          <span class="step-num">3</span>
+          <h3>Limit Permissions</h3>
+          <p>Deny contacts, gallery, and SMS permissions; only allow essential KYC camera access.</p>
+        </div>
+        <div class="action-step">
+          <span class="step-num">4</span>
+          <h3>Protect OTPs &amp; PINs</h3>
+          <p>Never share one-time passwords or banking PINs with anyone claiming to be a loan agent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="panel kb-item" data-cat="faqs">
+      <div class="panel-header">
+        <div>
+          <h2>Frequently Asked Questions (FAQs)</h2>
+          <p>Quick answers to common borrower safety questions.</p>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: 12px;" id="kbFaqList">
+        <div class="faq-item kb-item" data-cat="faqs">
+          <button type="button" class="faq-btn">
+            <span>Do legitimate lenders ask for processing fees before disbursal?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-body hidden">
+            No. Regulated lenders deduct disclosed processing fees from the sanctioned loan amount or include them in the repayment schedule—never via personal UPI transfers beforehand.
+          </div>
+        </div>
+
+        <div class="faq-item kb-item" data-cat="faqs">
+          <button type="button" class="faq-btn">
+            <span>What should I do if a loan app threatens to message my contacts?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-body hidden">
+            Stop paying, save screenshots of all threats, revoke app permissions, and report immediately on cybercrime.gov.in or call 1930.
+          </div>
+        </div>
+
+        <div class="faq-item kb-item" data-cat="faqs">
+          <button type="button" class="faq-btn">
+            <span>What is the RBI cooling-off period?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-body hidden">
+            It is a short window after loan disbursal during which you can exit the digital loan without penalty by repaying the principal and proportionate APR.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="knowledge-library.js"></script>
+</body>
+</html>
