@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanWise — Genuine vs. Suspicious Loan Applications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <style>
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+    .page-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .page-nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-nav">
+      <a href="index.html" class="logo" style="color: var(--text);">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span class="logo-text">Loan<span>Wise</span></span>
+      </a>
+      <div class="page-nav-links">
+        <a href="index.html" class="ds-btn ds-btn-outline ds-btn-sm">Home</a>
+        <a href="smart-dashboard.html" class="ds-btn ds-btn-outline ds-btn-sm">Smart Dashboard</a>
+        <a href="dashboard.html#checker" class="ds-btn ds-btn-primary ds-btn-sm">Check an Offer</a>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-header" style="margin-bottom: 12px;">
+        <div>
+          <span class="ds-badge ds-badge-info" style="margin-bottom: 8px;">Comparison Guide</span>
+          <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Genuine vs. Suspicious Loan Applications</h1>
+          <p>Compare key characteristics side-by-side before sharing documents or installing any lending app.</p>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-box compare-good">
+          <h3>Genuine Loan Application</h3>
+          <ul>
+            <li>Discloses APR, fees, and repayment schedule in writing</li>
+            <li>Verifies credit history and income responsibly</li>
+            <li>Disburses directly to your bank account</li>
+            <li>Available on official app stores with verified license</li>
+          </ul>
+        </div>
+        <div class="compare-box compare-bad">
+          <h3>Suspicious Loan Application</h3>
+          <ul>
+            <li>Demands upfront "processing" or "release" fees</li>
+            <li>Promises 100% guaranteed approval with zero checks</li>
+            <li>Requests access to contacts, photos, or SMS</li>
+            <li>Pressures you with urgent deadlines on WhatsApp/SMS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Detailed Side-by-Side Comparison</h2>
+          <p>How legitimate regulated lenders differ from fraudulent loan apps and agents.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th class="col-good">Genuine Loan Application</th>
+              <th class="col-bad">Suspicious Loan Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Upfront Fees</strong></td>
+              <td>Never asks for advance transfers to personal accounts or wallets.</td>
+              <td>Demands "insurance," "GST," or "verification" fees before disbursal.</td>
+            </tr>
+            <tr>
+              <td><strong>Approval &amp; Credit Check</strong></td>
+              <td>Evaluates credit score, income, and repayment capacity.</td>
+              <td>Promises instant 100% approval regardless of credit or income.</td>
+            </tr>
+            <tr>
+              <td><strong>App Permissions</strong></td>
+              <td>Requests only essential permissions (e.g., camera for KYC).</td>
+              <td>Demands access to contacts, photo gallery, SMS, and call logs.</td>
+            </tr>
+            <tr>
+              <td><strong>Interest &amp; Terms</strong></td>
+              <td>Provides a written Key Fact Statement (KFS) with full APR &amp; EMI schedule.</td>
+              <td>Uses vague rates, hidden charges, or no written agreement.</td>
+            </tr>
+            <tr>
+              <td><strong>Fund Flow</strong></td>
+              <td>Direct bank-to-bank transfer from a regulated entity.</td>
+              <td>Uses personal UPI IDs, third-party wallets, or gift cards.</td>
+            </tr>
+            <tr>
+              <td><strong>Communication</strong></td>
+              <td>Official website domain, verified email, and registered office address.</td>
+              <td>Personal WhatsApp/Telegram numbers, generic emails, or spoofed caller IDs.</td>
+            </tr>
+            <tr>
+              <td><strong>Grievance &amp; Exit</strong></td>
+              <td>Provides a Nodal Grievance Officer and a penalty-free cooling-off period.</td>
+              <td>Blocks your number after payment or uses threats and harassment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ds-alert ds-alert-warning" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <strong>Not sure about a loan offer?</strong> Test it in our interactive Scam Risk Checker.
+      </div>
+      <a href="dashboard.html#checker" class="ds-btn ds-btn-primary ds-btn-sm">Run Risk Check</a>
+    </section>
+  </div>
+</body>
+</html>
