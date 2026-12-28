@@ -96,3 +96,45 @@ filterButtons.forEach((btn) => {
     });
   });
 });
+
+// Learning Progress Tracker (persisted in localStorage)
+const LEARNING_KEY = "loanwise_learning_progress";
+const moduleCheckboxes = Array.from(document.querySelectorAll("#learningModules input[type='checkbox']"));
+const learningBadge = document.getElementById("learningBadge");
+const learningProgressFill = document.getElementById("learningProgressFill");
+
+function loadLearningProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LEARNING_KEY) || "{}");
+    moduleCheckboxes.forEach((box) => {
+      box.checked = Boolean(saved[box.dataset.module]);
+    });
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function updateLearningProgress() {
+  const total = moduleCheckboxes.length;
+  const completed = moduleCheckboxes.filter((box) => box.checked).length;
+  const pct = total ? Math.round((completed / total) * 100) : 0;
+
+  if (learningBadge) {
+    learningBadge.textContent = `${completed} / ${total} Completed (${pct}%)`;
+  }
+  if (learningProgressFill) {
+    learningProgressFill.style.width = `${pct}%`;
+  }
+
+  const state = {};
+  moduleCheckboxes.forEach((box) => {
+    state[box.dataset.module] = box.checked;
+  });
+  localStorage.setItem(LEARNING_KEY, JSON.stringify(state));
+}
+
+if (moduleCheckboxes.length) {
+  loadLearningProgress();
+  updateLearningProgress();
+  moduleCheckboxes.forEach((box) => box.addEventListener("change", updateLearningProgress));
+}
