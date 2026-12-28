@@ -138,3 +138,97 @@ if (resetAllProgressBtn) {
     updateProgress();
   });
 }
+
+// Notification System (New Lessons, Safety Updates, Learning Reminders)
+const NOTIF_KEY = "loanwise_notifications_read";
+const notificationsData = [
+  {
+    id: "n1",
+    type: "New Lesson",
+    badgeClass: "ds-badge-info",
+    title: "New Lesson: Spotting Sideloaded APK Loan Apps",
+    message: "Learn why downloading loan apps outside official app stores puts your contacts and gallery at risk.",
+    time: "Just now"
+  },
+  {
+    id: "n2",
+    type: "Safety Update",
+    badgeClass: "ds-badge-danger",
+    title: "Important Safety Update: Upfront UPI Fee Scams",
+    message: "Never pay processing, insurance, or release fees to personal UPI IDs before loan disbursal.",
+    time: "Today"
+  },
+  {
+    id: "n3",
+    type: "Learning Reminder",
+    badgeClass: "ds-badge-warning",
+    title: "Learning Reminder: Complete Your Pre-Loan Checklist",
+    message: "Finish your 4 awareness modules and take the 4-question quiz to boost your readiness score.",
+    time: "Reminder"
+  }
+];
+
+function getReadNotifs() {
+  try {
+    return JSON.parse(localStorage.getItem(NOTIF_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function renderNotifications() {
+  const listEl = document.getElementById("notificationsList");
+  const badgeEl = document.getElementById("notifBadge");
+  if (!listEl) return;
+
+  const readIds = getReadNotifs();
+  const unreadCount = notificationsData.filter((n) => !readIds.includes(n.id)).length;
+
+  if (badgeEl) {
+    badgeEl.textContent = String(unreadCount);
+    badgeEl.classList.toggle("hidden", unreadCount === 0);
+  }
+
+  listEl.innerHTML = "";
+  notificationsData.forEach((n) => {
+    const isRead = readIds.includes(n.id);
+    const row = document.createElement("div");
+    row.className = "check-item";
+    row.style.justifyContent = "space-between";
+    row.style.opacity = isRead ? "0.68" : "1";
+    row.innerHTML = `
+      <div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+          <span class="ds-badge ${n.badgeClass}">${n.type}</span>
+          <span style="font-size: 0.78rem; color: var(--text-light);">${n.time}</span>
+        </div>
+        <strong>${n.title}</strong>
+        <span>${n.message}</span>
+      </div>
+      <button type="button" class="btn btn-outline" data-read-notif="${n.id}">${isRead ? "Read" : "Mark Read"}</button>
+    `;
+    listEl.appendChild(row);
+  });
+
+  listEl.querySelectorAll("[data-read-notif]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.readNotif;
+      const current = getReadNotifs();
+      if (!current.includes(id)) {
+        current.push(id);
+        localStorage.setItem(NOTIF_KEY, JSON.stringify(current));
+        renderNotifications();
+      }
+    });
+  });
+}
+
+const markAllReadBtn = document.getElementById("markAllReadBtn");
+if (markAllReadBtn) {
+  markAllReadBtn.addEventListener("click", () => {
+    localStorage.setItem(NOTIF_KEY, JSON.stringify(notificationsData.map((n) => n.id)));
+    renderNotifications();
+  });
+}
+
+renderNotifications();

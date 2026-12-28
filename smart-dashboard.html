@@ -48,12 +48,28 @@
             <p class="subtitle">Your awareness topics, learning progress, quiz scores, and safety tips in one place.</p>
           </div>
         </div>
-        <div class="topbar-right">
+        <div class="topbar-right" style="display: flex; align-items: center; gap: 10px;">
+          <a href="#notifications-panel" class="btn btn-outline" id="notifBellBtn" aria-label="Notifications">
+            Notifications <span class="ds-badge ds-badge-danger" id="notifBadge" style="margin-left: 6px;">3</span>
+          </a>
           <a href="dashboard.html#awareness-quiz" class="btn btn-primary">Take Quiz</a>
         </div>
       </header>
 
       <main class="content">
+        <!-- Notification System -->
+        <section id="notifications-panel" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Notifications &amp; Safety Alerts</h2>
+              <p>Stay updated on new awareness lessons, important safety updates, and learning reminders.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="markAllReadBtn">Mark All Read</button>
+          </div>
+
+          <div class="checklist" id="notificationsList"></div>
+        </section>
+
         <!-- Smart KPI Row -->
         <section id="smart-kpis" class="kpi-grid">
           <article class="kpi-card">
