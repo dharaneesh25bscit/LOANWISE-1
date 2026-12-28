@@ -190,12 +190,18 @@ const quizProgressBadge = document.getElementById("quizProgressBadge");
 const quizQuestionEl = document.getElementById("quizQuestion");
 const quizOptionsEl = document.getElementById("quizOptions");
 const quizFeedbackEl = document.getElementById("quizFeedback");
+const quizResultsEl = document.getElementById("quizResults");
+const quizFinalScoreEl = document.getElementById("quizFinalScore");
+const quizResultMessageEl = document.getElementById("quizResultMessage");
 const quizNextBtn = document.getElementById("quizNextBtn");
 const quizRestartBtn = document.getElementById("quizRestartBtn");
 
 function renderQuizQuestion() {
   const item = quizData[currentQuizIndex];
   quizProgressBadge.textContent = `Question ${currentQuizIndex + 1} of ${quizData.length}`;
+  quizQuestionEl.classList.remove("hidden");
+  quizOptionsEl.classList.remove("hidden");
+  quizResultsEl.classList.add("hidden");
   quizQuestionEl.textContent = item.question;
   quizOptionsEl.innerHTML = "";
   quizFeedbackEl.classList.add("hidden");
@@ -234,11 +240,33 @@ function handleQuizAnswer(selectedIndex, selectedBtn) {
   quizFeedbackEl.classList.remove("hidden");
 
   if (currentQuizIndex < quizData.length - 1) {
+    quizNextBtn.textContent = "Next Question";
     quizNextBtn.classList.remove("hidden");
   } else {
-    quizNextBtn.classList.add("hidden");
-    quizRestartBtn.classList.remove("hidden");
-    quizProgressBadge.textContent = `Score: ${quizScore} / ${quizData.length}`;
+    quizNextBtn.textContent = "View Results";
+    quizNextBtn.classList.remove("hidden");
+  }
+}
+
+function showQuizResults() {
+  const total = quizData.length;
+  const pct = Math.round((quizScore / total) * 100);
+  quizQuestionEl.classList.add("hidden");
+  quizOptionsEl.classList.add("hidden");
+  quizFeedbackEl.classList.add("hidden");
+  quizNextBtn.classList.add("hidden");
+  quizResultsEl.classList.remove("hidden");
+  quizRestartBtn.classList.remove("hidden");
+
+  quizProgressBadge.textContent = `Final Score: ${quizScore} / ${total}`;
+  quizFinalScoreEl.textContent = `${quizScore} / ${total} (${pct}%)`;
+
+  if (pct === 100) {
+    quizResultMessageEl.textContent = "Excellent! You know how to spot fake loan scams and protect your finances.";
+  } else if (pct >= 50) {
+    quizResultMessageEl.textContent = "Good job! Review the warning signs above to sharpen your scam-spotting skills.";
+  } else {
+    quizResultMessageEl.textContent = "Keep learning! Check the Red Flags Guide and Safety Tips, then retry the quiz.";
   }
 }
 
@@ -246,8 +274,12 @@ if (quizQuestionEl) {
   renderQuizQuestion();
 
   quizNextBtn.addEventListener("click", () => {
-    currentQuizIndex += 1;
-    renderQuizQuestion();
+    if (currentQuizIndex < quizData.length - 1) {
+      currentQuizIndex += 1;
+      renderQuizQuestion();
+    } else {
+      showQuizResults();
+    }
   });
 
   quizRestartBtn.addEventListener("click", () => {
