@@ -102,8 +102,8 @@ if (registerForm) {
     }
 
     const passwordHash = await hashPassword(password);
-    await saveUser({ fullName, email, passwordHash, active: true, createdAt: Date.now() });
-    localStorage.setItem(SESSION_KEY, JSON.stringify({ fullName, email }));
+    await saveUser({ fullName, email, passwordHash, role: "user", active: true, createdAt: Date.now() });
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ fullName, email, role: "user" }));
 
     showAlert("Account created securely! Redirecting to dashboard...", true);
     setTimeout(() => {
@@ -137,8 +137,8 @@ if (loginForm) {
       return;
     }
 
-    localStorage.setItem(SESSION_KEY, JSON.stringify({ fullName: user.fullName, email: user.email }));
-    window.location.href = "dashboard.html";
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ fullName: user.fullName, email: user.email, role: user.role || "user" }));
+    window.location.href = user.role === "admin" ? "admin.html" : "smart-dashboard.html";
   });
 }
 
@@ -146,3 +146,24 @@ if (loginForm) {
 if (document.body.dataset.page === "logout") {
   localStorage.removeItem(SESSION_KEY);
 }
+
+// Seed default admin account in IndexedDB for role-based access
+(async function seedDefaultAdmin() {
+  try {
+    const adminEmail = "admin@loanwise.com";
+    const existing = await getUserByEmail(adminEmail);
+    if (!existing) {
+      const passwordHash = await hashPassword("Admin1234");
+      await saveUser({
+        fullName: "LoanWise Admin",
+        email: adminEmail,
+        passwordHash,
+        role: "admin",
+        active: true,
+        createdAt: Date.now()
+      });
+    }
+  } catch {
+    // Ignore IndexedDB init errors
+  }
+})();

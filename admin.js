@@ -1,3 +1,32 @@
+// Role-Based Admin Access Guard
+(function enforceAdminRole() {
+  let session = null;
+  try {
+    session = JSON.parse(localStorage.getItem("loanwise_session") || "null");
+  } catch {
+    session = null;
+  }
+
+  if (!session || session.role !== "admin") {
+    const mainEl = document.querySelector(".content");
+    if (mainEl) {
+      mainEl.innerHTML = `
+        <section class="panel" style="max-width: 560px; margin: 24px auto; text-align: center;">
+          <span class="ds-badge ds-badge-danger" style="margin-bottom: 12px;">Access Restricted</span>
+          <h2 style="margin-bottom: 8px;">Admin Role Required</h2>
+          <p style="color: var(--text-muted); margin-bottom: 20px;">
+            You must be signed in with an <strong>admin</strong> account to access the Admin Dashboard.
+          </p>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <a href="login.html" class="btn btn-primary">Sign In as Admin</a>
+            <a href="smart-dashboard.html" class="btn btn-outline">Go to User Dashboard</a>
+          </div>
+        </section>
+      `;
+    }
+  }
+})();
+
 const sidebar = document.getElementById("sidebar");
 document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.add("open"));
 document.getElementById("sidebarClose").addEventListener("click", () => sidebar.classList.remove("open"));
