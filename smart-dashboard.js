@@ -72,3 +72,13 @@ filterBtns.forEach((btn) => {
     });
   });
 });
+
+// Interactive Fake Loan Detection Guide
+document.querySelectorAll("[data-reveal]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.reveal);
+    if (!target) return;
+    const isHidden = target.classList.toggle("hidden");
+    btn.textContent = isHidden ? "Spot Red Flags" : "Hide Red Flags";
+  });
+});

@@ -169,6 +169,48 @@
           </div>
         </section>
 
+        <!-- Interactive Fake Loan Detection Guide -->
+        <section id="detection-guide" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Interactive Fake Loan Detection Guide</h2>
+              <p>Inspect real-world scam scenarios and click to reveal the hidden red flags.</p>
+            </div>
+          </div>
+
+          <div class="tips-grid" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));">
+            <article class="tip-card">
+              <span class="tip-tag" style="background: var(--danger-soft); color: var(--danger);">Case 1 • Advance Fee</span>
+              <h3>WhatsApp "Instant Approval"</h3>
+              <p><em>"Congratulations! Your $5,000 loan is approved. Pay $75 insurance fee to this UPI ID within 30 mins to release funds."</em></p>
+              <button type="button" class="btn btn-outline" style="margin-top: 12px;" data-reveal="case1">Spot Red Flags</button>
+              <div id="case1" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted);">
+                <strong>Red Flags:</strong> Upfront fee to a personal UPI ID, 30-minute urgency pressure, and unofficial WhatsApp channel.
+              </div>
+            </article>
+
+            <article class="tip-card">
+              <span class="tip-tag" style="background: var(--amber-soft); color: var(--amber);">Case 2 • Rogue App</span>
+              <h3>Sideloaded APK Loan App</h3>
+              <p><em>"Download FastCash.apk from this link. Allow Contacts, Gallery, and SMS access for 2-minute disbursal."</em></p>
+              <button type="button" class="btn btn-outline" style="margin-top: 12px;" data-reveal="case2">Spot Red Flags</button>
+              <div id="case2" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted);">
+                <strong>Red Flags:</strong> Unofficial APK download outside Play/App Store and invasive permissions (contacts/gallery/SMS) used for extortion.
+              </div>
+            </article>
+
+            <article class="tip-card">
+              <span class="tip-tag" style="background: var(--blue-soft); color: var(--blue);">Case 3 • Phishing</span>
+              <h3>Spoofed Bank OTP Call</h3>
+              <p><em>"We are calling from your bank's loan desk. Share the 6-digit OTP we just sent to credit your loan."</em></p>
+              <button type="button" class="btn btn-outline" style="margin-top: 12px;" data-reveal="case3">Spot Red Flags</button>
+              <div id="case3" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted);">
+                <strong>Red Flags:</strong> Real banks never ask for OTPs or PINs to disburse a loan—the OTP is used to drain your account.
+              </div>
+            </article>
+          </div>
+        </section>
+
         <!-- Safety Tips -->
         <section id="smart-tips" class="panel">
           <div class="panel-header">
