@@ -2,15 +2,40 @@ const sidebar = document.getElementById("sidebar");
 document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.add("open"));
 document.getElementById("sidebarClose").addEventListener("click", () => sidebar.classList.remove("open"));
 
-// Content Management
-const contentItems = [
+// Content Management (Add, Edit, Delete, Publish/Unpublish, persisted in localStorage)
+const CONTENT_KEY = "loanwise_admin_content";
+const defaultContentItems = [
   { title: "Spotting Upfront Fee Traps", category: "Fees", published: true },
   { title: "Verifying Lender Licenses", category: "Verification", published: true },
   { title: "Safe Loan App Permissions", category: "Apps", published: true }
 ];
 
+let contentItems = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(CONTENT_KEY) || "null");
+  contentItems = Array.isArray(saved) && saved.length ? saved : defaultContentItems;
+} catch {
+  contentItems = defaultContentItems;
+}
+
 const contentTableBody = document.getElementById("contentTableBody");
 const contentForm = document.getElementById("contentForm");
+const contentEditIndex = document.getElementById("contentEditIndex");
+const contentTitleInput = document.getElementById("contentTitle");
+const contentCategoryInput = document.getElementById("contentCategory");
+const contentSubmitBtn = document.getElementById("contentSubmitBtn");
+const contentCancelBtn = document.getElementById("contentCancelBtn");
+
+function saveContentItems() {
+  localStorage.setItem(CONTENT_KEY, JSON.stringify(contentItems));
+}
+
+function resetContentForm() {
+  contentEditIndex.value = "-1";
+  contentForm.reset();
+  contentSubmitBtn.textContent = "Add Module";
+  contentCancelBtn.classList.add("hidden");
+}
 
 function renderContentTable() {
   contentTableBody.innerHTML = "";
@@ -20,27 +45,65 @@ function renderContentTable() {
       <td><strong>${item.title}</strong></td>
       <td>${item.category}</td>
       <td><span class="ds-badge ${item.published ? "ds-badge-success" : "ds-badge-warning"}">${item.published ? "Published" : "Draft"}</span></td>
-      <td><button type="button" class="btn btn-outline" data-toggle-content="${idx}">${item.published ? "Unpublish" : "Publish"}</button></td>
+      <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-outline" data-edit-content="${idx}">Edit</button>
+        <button type="button" class="btn btn-outline" data-toggle-content="${idx}">${item.published ? "Unpublish" : "Publish"}</button>
+        <button type="button" class="btn btn-outline" data-del-content="${idx}" style="color: var(--danger);">Delete</button>
+      </td>
     `;
     contentTableBody.appendChild(tr);
+  });
+
+  contentTableBody.querySelectorAll("[data-edit-content]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.editContent);
+      contentEditIndex.value = String(i);
+      contentTitleInput.value = contentItems[i].title;
+      contentCategoryInput.value = contentItems[i].category;
+      contentSubmitBtn.textContent = "Save Changes";
+      contentCancelBtn.classList.remove("hidden");
+      contentTitleInput.focus();
+    });
   });
 
   contentTableBody.querySelectorAll("[data-toggle-content]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const i = Number(btn.dataset.toggleContent);
       contentItems[i].published = !contentItems[i].published;
+      saveContentItems();
+      renderContentTable();
+    });
+  });
+
+  contentTableBody.querySelectorAll("[data-del-content]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.delContent);
+      contentItems.splice(i, 1);
+      saveContentItems();
+      resetContentForm();
       renderContentTable();
     });
   });
 }
 
+contentCancelBtn.addEventListener("click", resetContentForm);
+
 contentForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const title = document.getElementById("contentTitle").value.trim();
-  const category = document.getElementById("contentCategory").value.trim();
+  const title = contentTitleInput.value.trim();
+  const category = contentCategoryInput.value.trim();
   if (!title || !category) return;
-  contentItems.push({ title, category, published: true });
-  contentForm.reset();
+
+  const editIdx = Number(contentEditIndex.value);
+  if (editIdx >= 0 && contentItems[editIdx]) {
+    contentItems[editIdx].title = title;
+    contentItems[editIdx].category = category;
+  } else {
+    contentItems.push({ title, category, published: true });
+  }
+
+  saveContentItems();
+  resetContentForm();
   renderContentTable();
 });
 

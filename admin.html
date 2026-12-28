@@ -189,9 +189,11 @@
           </div>
 
           <form id="contentForm" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-            <input type="text" id="contentTitle" placeholder="New module title" required style="flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;" />
+            <input type="hidden" id="contentEditIndex" value="-1" />
+            <input type="text" id="contentTitle" placeholder="Module title" required style="flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;" />
             <input type="text" id="contentCategory" placeholder="Category (e.g. Fees, Apps)" required style="width: 190px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;" />
-            <button type="submit" class="btn btn-primary">Add Module</button>
+            <button type="submit" class="btn btn-primary" id="contentSubmitBtn">Add Module</button>
+            <button type="button" class="btn btn-outline hidden" id="contentCancelBtn">Cancel</button>
           </form>
 
           <div class="table-wrap">
