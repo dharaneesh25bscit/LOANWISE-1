@@ -82,3 +82,17 @@ document.querySelectorAll("[data-reveal]").forEach((btn) => {
     btn.textContent = isHidden ? "Spot Red Flags" : "Hide Red Flags";
   });
 });
+
+// Pre-Loan Safety Checklist
+const preLoanBoxes = Array.from(document.querySelectorAll("#preLoanChecklist input[type='checkbox']"));
+const checklistBadge = document.getElementById("checklistBadge");
+
+function updatePreLoanChecklist() {
+  if (!checklistBadge) return;
+  const total = preLoanBoxes.length;
+  const checked = preLoanBoxes.filter((b) => b.checked).length;
+  checklistBadge.textContent = checked === total ? `${checked} / ${total} — Ready Safely!` : `${checked} / ${total} Checked`;
+}
+
+preLoanBoxes.forEach((box) => box.addEventListener("change", updatePreLoanChecklist));
+updatePreLoanChecklist();
