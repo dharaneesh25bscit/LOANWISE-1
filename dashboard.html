@@ -148,9 +148,12 @@
           <div class="panel-header">
             <div>
               <h2>Learning Progress</h2>
-              <p>Complete each awareness module to master spotting fake loan scams.</p>
+              <p id="learningStatus">Complete each awareness module to master spotting fake loan scams.</p>
             </div>
-            <span class="progress-badge" id="learningBadge">0 / 4 Completed (0%)</span>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span class="progress-badge" id="learningBadge">0 / 4 Completed (0%)</span>
+              <button type="button" class="btn btn-outline" id="resetLearningBtn">Reset</button>
+            </div>
           </div>
 
           <div class="progress-track" aria-label="Overall learning progress">

@@ -121,6 +121,8 @@ const LEARNING_KEY = "loanwise_learning_progress";
 const moduleCheckboxes = Array.from(document.querySelectorAll("#learningModules input[type='checkbox']"));
 const learningBadge = document.getElementById("learningBadge");
 const learningProgressFill = document.getElementById("learningProgressFill");
+const learningStatus = document.getElementById("learningStatus");
+const resetLearningBtn = document.getElementById("resetLearningBtn");
 
 function loadLearningProgress() {
   try {
@@ -144,6 +146,15 @@ function updateLearningProgress() {
   if (learningProgressFill) {
     learningProgressFill.style.width = `${pct}%`;
   }
+  if (learningStatus) {
+    if (pct === 100) {
+      learningStatus.textContent = "All modules completed! You're ready to spot and avoid fake loan scams.";
+    } else if (pct >= 50) {
+      learningStatus.textContent = "Great progress—keep going to finish the remaining awareness modules.";
+    } else {
+      learningStatus.textContent = "Complete each awareness module to master spotting fake loan scams.";
+    }
+  }
 
   const state = {};
   moduleCheckboxes.forEach((box) => {
@@ -156,6 +167,15 @@ if (moduleCheckboxes.length) {
   loadLearningProgress();
   updateLearningProgress();
   moduleCheckboxes.forEach((box) => box.addEventListener("change", updateLearningProgress));
+}
+
+if (resetLearningBtn) {
+  resetLearningBtn.addEventListener("click", () => {
+    moduleCheckboxes.forEach((box) => {
+      box.checked = false;
+    });
+    updateLearningProgress();
+  });
 }
 
 // Interactive Multiple-Choice Awareness Quiz
