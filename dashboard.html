@@ -597,21 +597,26 @@
           </div>
         </section>
 
-        <!-- Filterable Safety Tips -->
+        <!-- Searchable Awareness Learning Library -->
         <section id="tips" class="panel">
           <div class="panel-header">
             <div>
-              <h2>Safety Tips Library</h2>
-              <p>Filter practical tips to protect your money and personal data.</p>
+              <h2>Searchable Awareness Learning Library</h2>
+              <p>Search and filter practical guides to protect your money and personal data.</p>
             </div>
-            <div class="filter-pills" id="tipFilters" role="tablist" aria-label="Filter tips">
-              <button type="button" class="pill active" data-filter="all">All</button>
-              <button type="button" class="pill" data-filter="fees">Fees</button>
-              <button type="button" class="pill" data-filter="apps">Apps</button>
-              <button type="button" class="pill" data-filter="links">Links &amp; Calls</button>
-              <button type="button" class="pill" data-filter="docs">Documents</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              <input type="search" id="librarySearch" placeholder="Search topics (e.g. OTP, APK, fees)..." aria-label="Search learning library" style="padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; font-family: inherit; font-size: 0.88rem; min-width: 230px; outline: none;" />
+              <div class="filter-pills" id="tipFilters" role="tablist" aria-label="Filter tips">
+                <button type="button" class="pill active" data-filter="all">All</button>
+                <button type="button" class="pill" data-filter="fees">Fees</button>
+                <button type="button" class="pill" data-filter="apps">Apps</button>
+                <button type="button" class="pill" data-filter="links">Links &amp; Calls</button>
+                <button type="button" class="pill" data-filter="docs">Documents</button>
+              </div>
             </div>
           </div>
+
+          <p id="libraryEmpty" class="hidden" style="color: var(--text-muted); font-size: 0.92rem; padding: 12px 0;">No matching awareness guides found. Try another keyword.</p>
 
           <div class="tips-grid" id="tipsGrid">
             <article class="tip-card" data-category="fees">

@@ -79,23 +79,42 @@ resetBtn.addEventListener("click", () => {
 
 updateRiskMeter();
 
-// Filterable Safety Tips
+// Searchable Awareness Learning Library
 const filterButtons = document.querySelectorAll("#tipFilters .pill");
 const tipCards = document.querySelectorAll("#tipsGrid .tip-card");
+const librarySearch = document.getElementById("librarySearch");
+const libraryEmpty = document.getElementById("libraryEmpty");
+let activeFilter = "all";
+
+function filterLibrary() {
+  const query = (librarySearch ? librarySearch.value : "").trim().toLowerCase();
+  let visibleCount = 0;
+
+  tipCards.forEach((card) => {
+    const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+    const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+    const show = matchesCategory && matchesQuery;
+    card.classList.toggle("hidden", !show);
+    if (show) visibleCount += 1;
+  });
+
+  if (libraryEmpty) {
+    libraryEmpty.classList.toggle("hidden", visibleCount > 0);
+  }
+}
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const filter = btn.dataset.filter;
-
+    activeFilter = btn.dataset.filter;
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-
-    tipCards.forEach((card) => {
-      const match = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("hidden", !match);
-    });
+    filterLibrary();
   });
 });
+
+if (librarySearch) {
+  librarySearch.addEventListener("input", filterLibrary);
+}
 
 // Learning Progress Tracker (persisted in localStorage)
 const LEARNING_KEY = "loanwise_learning_progress";
