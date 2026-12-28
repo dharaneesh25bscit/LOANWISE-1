@@ -27,6 +27,9 @@
         <a href="#admin-kpis" class="nav-item active">Overview &amp; Stats</a>
         <a href="#scam-breakdown" class="nav-item">Scam Breakdown</a>
         <a href="#recent-reports" class="nav-item">Recent Reports</a>
+        <a href="#content-mgmt" class="nav-item">Content Management</a>
+        <a href="#quiz-mgmt" class="nav-item">Quiz Management</a>
+        <a href="#user-mgmt" class="nav-item">User Management</a>
         <a href="dashboard.html" class="nav-item">User Dashboard</a>
       </nav>
 
@@ -175,14 +178,78 @@
             </table>
           </div>
         </section>
+
+        <!-- Content Management -->
+        <section id="content-mgmt" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Content Management</h2>
+              <p>Add or toggle awareness modules shown on the user dashboard.</p>
+            </div>
+          </div>
+
+          <form id="contentForm" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+            <input type="text" id="contentTitle" placeholder="New module title" required style="flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;" />
+            <input type="text" id="contentCategory" placeholder="Category (e.g. Fees, Apps)" required style="width: 190px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;" />
+            <button type="submit" class="btn btn-primary">Add Module</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr><th>Module Title</th><th>Category</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="contentTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Quiz Management -->
+        <section id="quiz-mgmt" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Quiz Management</h2>
+              <p>Manage multiple-choice awareness quiz questions.</p>
+            </div>
+          </div>
+
+          <form id="quizMgmtForm" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+            <input type="text" id="newQuizQuestion" placeholder="Enter new quiz question" required style="flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit;" />
+            <button type="submit" class="btn btn-primary">Add Question</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr><th>#</th><th>Question</th><th>Action</th></tr>
+              </thead>
+              <tbody id="quizTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- User Management -->
+        <section id="user-mgmt" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>User Management</h2>
+              <p>View registered users and manage account status.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+        </section>
       </main>
     </div>
   </div>
 
-  <script>
-    const sidebar = document.getElementById("sidebar");
-    document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.add("open"));
-    document.getElementById("sidebarClose").addEventListener("click", () => sidebar.classList.remove("open"));
-  </script>
+  <script src="admin.js"></script>
 </body>
 </html>
