@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanWise — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--ds-font);
+      background: var(--ds-bg);
+      color: var(--ds-text);
+      padding: 40px 24px 72px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 36px; }
+    header h1 { font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    header p { color: var(--ds-text-muted); }
+    .nav-links { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    section h2 { font-size: 1.25rem; margin-bottom: 14px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    .swatch { background: #fff; border: 1px solid var(--ds-border); border-radius: 14px; overflow: hidden; }
+    .swatch-color { height: 74px; }
+    .swatch-info { padding: 12px; font-size: 0.85rem; }
+    .swatch-info strong { display: block; }
+    .swatch-info span { color: var(--ds-text-light); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>LoanWise Design System</h1>
+      <p>Reusable color tokens, buttons, cards, badges, and alerts built in <code>design-system.css</code>.</p>
+      <div class="nav-links">
+        <a href="index.html" class="ds-btn ds-btn-outline ds-btn-sm">Landing Page</a>
+        <a href="dashboard.html" class="ds-btn ds-btn-primary ds-btn-sm">Awareness Dashboard</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Color Tokens</h2>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-primary)"></div><div class="swatch-info"><strong>Primary</strong><span>#059669</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-primary-hover)"></div><div class="swatch-info"><strong>Primary Hover</strong><span>#047857</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-accent)"></div><div class="swatch-info"><strong>Accent</strong><span>#0ea5e9</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-text)"></div><div class="swatch-info"><strong>Slate 900</strong><span>#0f172a</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-warning)"></div><div class="swatch-info"><strong>Warning</strong><span>#d97706</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background: var(--ds-danger)"></div><div class="swatch-info"><strong>Danger</strong><span>#dc2626</span></div></div>
+      </div>
+    </section>
+
+    <section class="ds-card">
+      <h2>Buttons</h2>
+      <div class="row" style="margin-bottom: 16px;">
+        <button class="ds-btn ds-btn-primary">Primary</button>
+        <button class="ds-btn ds-btn-secondary">Secondary</button>
+        <button class="ds-btn ds-btn-outline">Outline</button>
+        <button class="ds-btn ds-btn-ghost">Ghost</button>
+        <button class="ds-btn ds-btn-danger">Danger</button>
+        <button class="ds-btn ds-btn-primary" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <button class="ds-btn ds-btn-primary ds-btn-sm">Small</button>
+        <button class="ds-btn ds-btn-primary">Default</button>
+        <button class="ds-btn ds-btn-primary ds-btn-lg">Large</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Badges</h2>
+      <div class="row">
+        <span class="ds-badge ds-badge-success">Verified</span>
+        <span class="ds-badge ds-badge-info">Info</span>
+        <span class="ds-badge ds-badge-warning">Caution</span>
+        <span class="ds-badge ds-badge-danger">High Risk</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cards</h2>
+      <div class="cards-grid">
+        <article class="ds-card">
+          <div class="ds-card-header">
+            <h3 class="ds-card-title">Standard Card</h3>
+            <span class="ds-badge ds-badge-success">Safe</span>
+          </div>
+          <p class="ds-card-body">Default bordered card surface for general content blocks and dashboard panels.</p>
+          <div class="ds-card-footer">
+            <span class="ds-card-body">Footer meta</span>
+            <a href="#" class="ds-btn ds-btn-outline ds-btn-sm">Action</a>
+          </div>
+        </article>
+
+        <article class="ds-card ds-card-elevated ds-card-interactive">
+          <div class="ds-card-header">
+            <h3 class="ds-card-title">Interactive Elevated</h3>
+            <span class="ds-badge ds-badge-info">Hover me</span>
+          </div>
+          <p class="ds-card-body">Adds subtle lift and shadow on hover for clickable cards and loan products.</p>
+          <div class="ds-card-footer">
+            <span class="ds-card-body">Updated today</span>
+            <a href="#" class="ds-btn ds-btn-primary ds-btn-sm">Explore</a>
+          </div>
+        </article>
+
+        <article class="ds-card ds-card-soft">
+          <div class="ds-card-header">
+            <h3 class="ds-card-title">Soft Card</h3>
+            <span class="ds-badge ds-badge-warning">Tip</span>
+          </div>
+          <p class="ds-card-body">Muted background surface for nested summaries, tips, and helper callouts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section style="display: grid; gap: 12px;">
+      <h2>Alerts</h2>
+      <div class="ds-alert ds-alert-success"><strong>Verified:</strong> No upfront fee requests detected.</div>
+      <div class="ds-alert ds-alert-warning"><strong>Caution:</strong> Always verify the lender's official registration before sharing documents.</div>
+      <div class="ds-alert ds-alert-danger"><strong>High Risk:</strong> Never pay processing fees to a personal account or share OTPs.</div>
+    </section>
+  </div>
+</body>
+</html>
