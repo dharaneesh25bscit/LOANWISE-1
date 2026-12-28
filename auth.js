@@ -1,4 +1,6 @@
-const USERS_KEY = "loanwise_users";
+const DB_NAME = "loanwise_db";
+const DB_VERSION = 1;
+const STORE_USERS = "users";
 const SESSION_KEY = "loanwise_session";
 
 function showAlert(message, isSuccess = false) {
@@ -9,40 +11,101 @@ function showAlert(message, isSuccess = false) {
   alertEl.classList.add(isSuccess ? "ds-alert-success" : "ds-alert-danger");
 }
 
-function getUsers() {
-  try {
-    return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
-  } catch {
-    return [];
-  }
+// Input sanitization & validation
+function sanitizeInput(str) {
+  return String(str).replace(/[<>]/g, "").trim();
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isStrongPassword(password) {
+  return password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password);
+}
+
+// SHA-256 password hashing via Web Crypto API
+async function hashPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+// IndexedDB Database Wrapper
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_USERS)) {
+        db.createObjectStore(STORE_USERS, { keyPath: "email" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function getUserByEmail(email) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_USERS, "readonly");
+    const req = tx.objectStore(STORE_USERS).get(email);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveUser(user) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_USERS, "readwrite");
+    const req = tx.objectStore(STORE_USERS).put(user);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
 }
 
 // Registration handler
 const registerForm = document.getElementById("registerForm");
 if (registerForm) {
-  registerForm.addEventListener("submit", (e) => {
+  registerForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const fullName = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("email").value.trim().toLowerCase();
+    const fullName = sanitizeInput(document.getElementById("fullName").value);
+    const email = sanitizeInput(document.getElementById("email").value).toLowerCase();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
+    if (fullName.length < 2) {
+      showAlert("Please enter a valid full name.");
+      return;
+    }
+    if (!isValidEmail(email)) {
+      showAlert("Please enter a valid email address.");
+      return;
+    }
+    if (!isStrongPassword(password)) {
+      showAlert("Password must be at least 8 characters and include a letter and a number.");
+      return;
+    }
     if (password !== confirmPassword) {
       showAlert("Passwords do not match.");
       return;
     }
 
-    const users = getUsers();
-    if (users.some((u) => u.email === email)) {
+    const existing = await getUserByEmail(email);
+    if (existing) {
       showAlert("An account with this email already exists.");
       return;
     }
 
-    users.push({ fullName, email, password });
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    const passwordHash = await hashPassword(password);
+    await saveUser({ fullName, email, passwordHash, active: true, createdAt: Date.now() });
     localStorage.setItem(SESSION_KEY, JSON.stringify({ fullName, email }));
 
-    showAlert("Account created! Redirecting to dashboard...", true);
+    showAlert("Account created securely! Redirecting to dashboard...", true);
     setTimeout(() => {
       window.location.href = "dashboard.html";
     }, 600);
@@ -52,16 +115,25 @@ if (registerForm) {
 // Login handler
 const loginForm = document.getElementById("loginForm");
 if (loginForm) {
-  loginForm.addEventListener("submit", (e) => {
+  loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById("email").value.trim().toLowerCase();
+    const email = sanitizeInput(document.getElementById("email").value).toLowerCase();
     const password = document.getElementById("password").value;
 
-    const users = getUsers();
-    const user = users.find((u) => u.email === email && u.password === password);
+    if (!isValidEmail(email)) {
+      showAlert("Please enter a valid email address.");
+      return;
+    }
 
-    if (!user) {
-      showAlert("Invalid email or password. Please try again or register.");
+    const user = await getUserByEmail(email);
+    const passwordHash = await hashPassword(password);
+
+    if (!user || user.passwordHash !== passwordHash) {
+      showAlert("Invalid email or password.");
+      return;
+    }
+    if (user.active === false) {
+      showAlert("This account has been suspended.");
       return;
     }
 
