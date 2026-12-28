@@ -327,3 +327,61 @@ if (quizQuestionEl) {
     renderQuizQuestion();
   });
 }
+
+// Downloadable / Printable Awareness PDF Notes
+const pdfTemplates = {
+  "red-flags": {
+    title: "LoanWise — Fake Loan Red Flags Checklist",
+    items: [
+      "Never pay upfront processing, insurance, or release fees to personal accounts or wallets.",
+      "Avoid offers promising 100% guaranteed approval with zero credit or income checks.",
+      "Do not install APK files from WhatsApp/SMS or grant access to contacts, photos, or SMS.",
+      "Verify the lender's official license, physical address, and website domain before applying."
+    ]
+  },
+  "rbi-rules": {
+    title: "LoanWise — RBI Digital Lending Guidelines Summary",
+    items: [
+      "Direct Bank-to-Bank Flow: Disbursements and repayments must occur directly between borrower and regulated lender.",
+      "Mandatory Key Fact Statement (KFS): APR, fees, and repayment schedule must be disclosed upfront.",
+      "Data Privacy: Apps cannot access contacts, call logs, or media files; explicit consent is required.",
+      "Cooling-Off Period: Borrowers can exit a digital loan within the look-up window without penalty."
+    ]
+  },
+  reporting: {
+    title: "LoanWise — Scam Reporting & Action Sheet",
+    items: [
+      "Stop all payments immediately—do not send additional deposits under pressure.",
+      "Save evidence: UPI/bank transaction IDs, chat screenshots, caller numbers, and app names.",
+      "Call 1930 or file a complaint at cybercrime.gov.in for financial cyber fraud.",
+      "Report unauthorized lending apps on sachet.rbi.org.in and notify your bank."
+    ]
+  }
+};
+
+document.querySelectorAll("[data-pdf]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const docData = pdfTemplates[btn.dataset.pdf];
+    if (!docData) return;
+
+    const printWin = window.open("", "_blank", "width=800,height=600");
+    if (!printWin) return;
+
+    const listHtml = docData.items.map((item) => `<li style="margin-bottom: 10px;">${item}</li>`).join("");
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head><title>${docData.title}</title></head>
+      <body style="font-family: Inter, Arial, sans-serif; padding: 36px; color: #0f172a; line-height: 1.6;">
+        <h1 style="color: #059669; margin-bottom: 8px;">${docData.title}</h1>
+        <p style="color: #475569; margin-bottom: 24px;">Prepared by LoanWise Fake Loan Awareness Dashboard</p>
+        <ul style="padding-left: 20px; font-size: 15px;">${listHtml}</ul>
+        <p style="margin-top: 32px; font-size: 12px; color: #64748b;">Tip: Choose "Save as PDF" in the print dialog to download this sheet.</p>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
+    printWin.focus();
+    printWin.print();
+  });
+});
