@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanWise — Smarter Loans, Simpler Life</title>
+  <meta name="description" content="Compare personalized loan options, calculate your monthly EMI instantly, and get approved in minutes with LoanWise." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo" aria-label="LoanWise Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span class="logo-text">Loan<span>Wise</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#products">Loans</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#calculator" class="btn btn-ghost">Check Rates</a>
+        <a href="#cta" class="btn btn-primary">Apply Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Trusted by 120,000+ borrowers
+          </div>
+          <h1>Borrow smarter with <span class="gradient-text">crystal-clear</span> loan terms.</h1>
+          <p class="hero-subtitle">
+            Compare personalized rates from top lenders, estimate your monthly payments in real time, and get approved in minutes—with zero hidden fees and no impact on your credit score.
+          </p>
+          <div class="hero-ctas">
+            <a href="#cta" class="btn btn-primary btn-lg">Get Your Rate</a>
+            <a href="#calculator" class="btn btn-outline btn-lg">Try EMI Calculator</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>4.9/5</strong>
+              <span>Customer Rating</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>5 min</strong>
+              <span>Avg. Pre-Approval</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>$0</strong>
+              <span>Hidden Fees</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="card-pill">Instant Preview</span>
+              <span class="card-rate">From 5.99% APR</span>
+            </div>
+            <h3>Personal Loan Snapshot</h3>
+            <p class="card-caption">Estimated based on good credit (700+)</p>
+
+            <div class="snapshot-amount">
+              <span>Loan Amount</span>
+              <strong>$25,000</strong>
+            </div>
+
+            <div class="snapshot-stats">
+              <div class="stat-box">
+                <span>Monthly Payment</span>
+                <strong>$483/mo</strong>
+              </div>
+              <div class="stat-box">
+                <span>Term Length</span>
+                <strong>60 months</strong>
+              </div>
+            </div>
+
+            <ul class="snapshot-perks">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Soft credit check only
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Same-day funding available
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                No prepayment penalties
+              </li>
+            </ul>
+
+            <a href="#calculator" class="btn btn-primary btn-full">Customize Your Loan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loan Products -->
+    <section class="section section-alt" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Loan Products</span>
+          <h2>Financing tailored to every milestone</h2>
+          <p>Whether you're consolidating debt, buying a home, or scaling your business, LoanWise matches you with the right option.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="product-card">
+            <div class="icon-box icon-emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <h3>Personal Loans</h3>
+            <p>Consolidate high-interest debt, cover unexpected expenses, or fund major life events with fixed monthly payments.</p>
+            <div class="product-meta">
+              <span>$1,000 – $50,000</span>
+              <span class="rate-tag">From 6.49% APR</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="icon-box icon-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Home Loans</h3>
+            <p>Competitive fixed and adjustable-rate mortgages with transparent closing costs and guided step-by-step support.</p>
+            <div class="product-meta">
+              <span>Up to $2,000,000</span>
+              <span class="rate-tag">From 5.99% APR</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="icon-box icon-amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+            </div>
+            <h3>Auto Loans</h3>
+            <p>Finance a new or used vehicle or refinance your existing car loan to lower your monthly payment instantly.</p>
+            <div class="product-meta">
+              <span>$5,000 – $150,000</span>
+              <span class="rate-tag">From 5.49% APR</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="icon-box icon-violet">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>Business Loans</h3>
+            <p>Flexible working capital, equipment financing, and lines of credit built to help small businesses grow with confidence.</p>
+            <div class="product-meta">
+              <span>$10,000 – $500,000</span>
+              <span class="rate-tag">From 7.25% APR</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Loan Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">EMI Calculator</span>
+          <h2>Estimate your monthly payment</h2>
+          <p>Adjust the sliders below to see how loan amount, interest rate, and tenure affect your monthly budget.</p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="amountRange">Loan Amount</label>
+                <span class="slider-value" id="amountValue">$25,000</span>
+              </div>
+              <input type="range" id="amountRange" min="1000" max="200000" step="500" value="25000" />
+              <div class="slider-bounds">
+                <span>$1,000</span>
+                <span>$200,000</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="rateRange">Annual Interest Rate</label>
+                <span class="slider-value" id="rateValue">7.5%</span>
+              </div>
+              <input type="range" id="rateRange" min="3" max="24" step="0.1" value="7.5" />
+              <div class="slider-bounds">
+                <span>3.0%</span>
+                <span>24.0%</span>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="tenureRange">Loan Term (Months)</label>
+                <span class="slider-value" id="tenureValue">60 mos</span>
+              </div>
+              <input type="range" id="tenureRange" min="6" max="120" step="6" value="60" />
+              <div class="slider-bounds">
+                <span>6 mos</span>
+                <span>120 mos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="monthly-result">
+              <span class="result-label">Estimated Monthly Payment</span>
+              <strong id="monthlyPayment">$501</strong>
+            </div>
+
+            <div class="breakdown-bar" aria-label="Principal vs Interest Breakdown">
+              <div class="bar-principal" id="barPrincipal" style="width: 83%"></div>
+              <div class="bar-interest" id="barInterest" style="width: 17%"></div>
+            </div>
+
+            <div class="breakdown-legend">
+              <div class="legend-item">
+                <span class="dot dot-principal"></span>
+                <span>Principal: <strong id="principalTotal">$25,000</strong></span>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-interest"></span>
+                <span>Total Interest: <strong id="interestTotal">$5,057</strong></span>
+              </div>
+            </div>
+
+            <div class="total-row">
+              <span>Total Amount Payable</span>
+              <strong id="totalPayable">$30,057</strong>
+            </div>
+
+            <a href="#cta" class="btn btn-primary btn-full">Lock In Your Estimate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How It Works</span>
+          <h2>From application to funding in 3 easy steps</h2>
+          <p>No paperwork mountains. No branch visits. Everything happens seamlessly online.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Tell us what you need</h3>
+            <p>Answer a few quick questions about your loan goal, amount, and timeline in under two minutes.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Compare real offers</h3>
+            <p>Review personalized rates and terms side-by-side with zero impact on your credit score.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Receive your funds</h3>
+            <p>Sign digitally and get money deposited directly into your bank account—often within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Loved by borrowers nationwide</h2>
+          <p>Real stories from people who used LoanWise to save money and reach their goals faster.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"The calculator was spot-on, and comparing offers saved me over $140 every single month on my debt consolidation loan."</p>
+            <footer>
+              <div class="avatar">PR</div>
+              <div>
+                <strong>Priya Rao</strong>
+                <span>Verified Personal Loan Borrower</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Fastest lending experience I've ever had. I applied on Monday morning and had funds in my business account by Tuesday."</p>
+            <footer>
+              <div class="avatar avatar-blue">DM</div>
+              <div>
+                <strong>David Miller</strong>
+                <span>Small Business Owner</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"No confusing jargon and zero surprise fees. LoanWise made refinancing our car loan feel effortless from start to finish."</p>
+            <footer>
+              <div class="avatar avatar-amber">SC</div>
+              <div>
+                <strong>Sofia Chen</strong>
+                <span>Auto Refinance Customer</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+          <p>Everything you need to know before checking your rate.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Will checking my rate hurt my credit score?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Checking your personalized rate on LoanWise uses a soft credit inquiry, which does not affect your credit score. A hard inquiry only happens if you choose an offer and submit a final application.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How quickly can I get approved and funded?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Most borrowers receive pre-approved offers within 5 minutes. Once verified and signed, funds are typically disbursed within 1 business day.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Are there any hidden fees or prepayment penalties?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>LoanWise is completely free to use. We clearly display any lender origination fees upfront, and many of our partner lenders allow you to pay off your loan early with no penalty.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What documents do I need to apply?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Usually just a government-issued ID, proof of income (such as a recent pay stub or bank statement), and your bank account details for direct deposit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section" id="cta">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to find your best loan rate?</h2>
+          <p>Check your personalized offers in minutes with zero obligation and no credit score impact.</p>
+          <form class="cta-form" id="ctaForm">
+            <input type="email" id="ctaEmail" placeholder="Enter your email address" required aria-label="Email address" />
+            <button type="submit" class="btn btn-dark btn-lg">Get Started Free</button>
+          </form>
+          <p class="cta-note" id="ctaMessage">No spam. Bank-level 256-bit encryption.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </span>
+          <span class="logo-text">Loan<span>Wise</span></span>
+        </a>
+        <p>Making borrowing transparent, simple, and stress-free for everyone.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#products">Personal Loans</a>
+        <a href="#products">Home Loans</a>
+        <a href="#products">Auto Loans</a>
+        <a href="#products">Business Loans</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#calculator">EMI Calculator</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#testimonials">Reviews</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Disclosures</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LoanWise. All rights reserved. Loan estimates shown are for illustrative purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
