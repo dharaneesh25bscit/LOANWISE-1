@@ -33,9 +33,14 @@ jobs:
           mkdir -p android/app/src/main/assets/www
           cp *.html *.css *.js android/app/src/main/assets/www/
 
+      - name: Accept Android SDK Licenses & Configure local.properties
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+
       - name: Build Debug APK
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK for Release
         run: |
