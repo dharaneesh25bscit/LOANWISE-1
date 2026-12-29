@@ -89,17 +89,20 @@
       </div>
       <div class="field">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter your password" required />
+        <div style="position: relative; display: flex; align-items: center;">
+          <input type="password" id="password" placeholder="Enter your password" required style="padding-right: 70px;" />
+          <button type="button" id="togglePassword" class="ds-btn ds-btn-ghost ds-btn-sm" style="position: absolute; right: 6px; padding: 6px 10px;" aria-label="Show password">Show</button>
+        </div>
       </div>
       <div class="remember-row">
         <label><input type="checkbox" id="rememberMe" /> Remember me</label>
-        <a href="register.html" style="color: var(--ds-primary); text-decoration: none; font-weight: 600;">Need an account?</a>
+        <a href="#" id="forgotPasswordLink" style="color: var(--ds-primary); text-decoration: none; font-weight: 600;">Forgot password?</a>
       </div>
       <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-full">Sign In</button>
     </form>
 
     <p class="auth-footer">
-      <a href="index.html">← Back to LoanWise Home</a>
+      Don't have an account? <a href="register.html">Create one</a> &bull; <a href="index.html">Home</a>
     </p>
   </main>
 

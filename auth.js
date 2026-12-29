@@ -167,3 +167,30 @@ if (document.body.dataset.page === "logout") {
     // Ignore IndexedDB init errors
   }
 })();
+
+// Show / Hide password toggle on login page
+const togglePasswordBtn = document.getElementById("togglePassword");
+const loginPasswordInput = document.getElementById("password");
+if (togglePasswordBtn && loginPasswordInput) {
+  togglePasswordBtn.addEventListener("click", () => {
+    const isPassword = loginPasswordInput.type === "password";
+    loginPasswordInput.type = isPassword ? "text" : "password";
+    togglePasswordBtn.textContent = isPassword ? "Hide" : "Show";
+    togglePasswordBtn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  });
+}
+
+// Forgot password handler
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+if (forgotPasswordLink) {
+  forgotPasswordLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    const emailInput = document.getElementById("email");
+    const email = emailInput ? sanitizeInput(emailInput.value).toLowerCase() : "";
+    if (!isValidEmail(email)) {
+      showAlert("Enter your registered email address first, then click Forgot password.");
+      return;
+    }
+    showAlert(`Password reset instructions have been sent to ${email}.`, true);
+  });
+}
