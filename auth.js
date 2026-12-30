@@ -74,8 +74,10 @@ if (registerForm) {
   registerForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fullName = sanitizeInput(document.getElementById("fullName").value);
-    const email = sanitizeInput(document.getElementById("email").value).toLowerCase();
-    const password = document.getElementById("password").value;
+    const emailInput = document.getElementById("regEmail") || document.getElementById("email");
+    const passwordInput = document.getElementById("regPassword") || document.getElementById("password");
+    const email = sanitizeInput(emailInput.value).toLowerCase();
+    const password = passwordInput.value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
     if (fullName.length < 2) {

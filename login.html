@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LoanWise — Sign In</title>
+  <title>LoanWise — Sign In or Register</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
       place-items: center;
       padding: 24px;
     }
-    .auth-card { width: 100%; max-width: 420px; }
+    .auth-card { width: 100%; max-width: 440px; }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -28,7 +28,7 @@
       font-size: 1.2rem;
       text-decoration: none;
       color: var(--ds-text);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .brand-mark {
       display: inline-flex;
@@ -41,9 +41,35 @@
       color: #fff;
     }
     .brand span span { color: var(--ds-primary); }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    .subtitle { color: var(--ds-text-muted); font-size: 0.94rem; margin-bottom: 22px; }
-    .form-grid { display: grid; gap: 16px; }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--ds-bg);
+      padding: 5px;
+      border-radius: var(--ds-radius-sm);
+      border: 1px solid var(--ds-border);
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ds-text-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--ds-text);
+      box-shadow: var(--ds-shadow-sm);
+    }
+    h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .subtitle { color: var(--ds-text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .form-grid { display: grid; gap: 15px; }
     .field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
     .field input {
       width: 100%;
@@ -65,7 +91,7 @@
     .remember-row label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
     .auth-footer { margin-top: 18px; text-align: center; font-size: 0.9rem; color: var(--ds-text-muted); }
     .auth-footer a { color: var(--ds-primary); font-weight: 600; text-decoration: none; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -77,11 +103,17 @@
       <span>Loan<span>Wise</span></span>
     </a>
 
-    <h1>Welcome back</h1>
-    <p class="subtitle">Sign in to access your LoanWise dashboard.</p>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabLogin" role="tab" aria-selected="true">Sign In</button>
+      <button type="button" class="tab-btn" id="tabRegister" role="tab" aria-selected="false">Register</button>
+    </div>
+
+    <h1 id="authHeading">Welcome back</h1>
+    <p class="subtitle" id="authSubtitle">Sign in to access your LoanWise dashboard.</p>
 
     <div id="authAlert" class="ds-alert ds-alert-danger hidden" style="margin-bottom: 16px;"></div>
 
+    <!-- Sign In Form -->
     <form id="loginForm" class="form-grid">
       <div class="field">
         <label for="email">Email Address</label>
@@ -101,11 +133,56 @@
       <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-full">Sign In</button>
     </form>
 
+    <!-- Register Form -->
+    <form id="registerForm" class="form-grid hidden">
+      <div class="field">
+        <label for="fullName">Username</label>
+        <input type="text" id="fullName" placeholder="Choose a username" required />
+      </div>
+      <div class="field">
+        <label for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" placeholder="you@example.com" required />
+      </div>
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="Min 8 chars, letter &amp; number" minlength="8" required />
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password" minlength="8" required />
+      </div>
+      <button type="submit" class="ds-btn ds-btn-primary ds-btn-lg ds-btn-full">Create Account</button>
+    </form>
+
     <p class="auth-footer">
-      Don't have an account? <a href="register.html">Create one</a> &bull; <a href="index.html">Home</a>
+      <a href="index.html">Continue to LoanWise Home →</a>
     </p>
   </main>
 
   <script src="auth.js"></script>
+  <script>
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginFormEl = document.getElementById("loginForm");
+    const registerFormEl = document.getElementById("registerForm");
+    const authHeading = document.getElementById("authHeading");
+    const authSubtitle = document.getElementById("authSubtitle");
+    const authAlert = document.getElementById("authAlert");
+
+    function switchTab(isRegister) {
+      tabLogin.classList.toggle("active", !isRegister);
+      tabRegister.classList.toggle("active", isRegister);
+      loginFormEl.classList.toggle("hidden", isRegister);
+      registerFormEl.classList.toggle("hidden", !isRegister);
+      authAlert.classList.add("hidden");
+      authHeading.textContent = isRegister ? "Create your account" : "Welcome back";
+      authSubtitle.textContent = isRegister
+        ? "Register with your username, email, and password."
+        : "Sign in to access your LoanWise dashboard.";
+    }
+
+    tabLogin.addEventListener("click", () => switchTab(false));
+    tabRegister.addEventListener("click", () => switchTab(true));
+  </script>
 </body>
 </html>

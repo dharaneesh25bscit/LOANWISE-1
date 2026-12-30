@@ -19,7 +19,7 @@ public class MainActivity extends AppCompatActivity {
         settings.setAllowFileAccess(true);
         webView.setWebViewClient(new WebViewClient());
         setContentView(webView);
-        webView.loadUrl("file:///android_asset/www/index.html");
+        webView.loadUrl("file:///android_asset/www/login.html");
     }
 
     @Override
